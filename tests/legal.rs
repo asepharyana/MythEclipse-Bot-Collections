@@ -36,11 +36,7 @@ fn the_legal_registry_lists_both_bots_and_the_shared_contact_and_date() {
         "export const contactEmail = 'superaseph@gmail.com';",
         "legal/types.ts",
     );
-    assert_contains(
-        &types,
-        "export const lastUpdated = 'November 1, 2026';",
-        "legal/types.ts",
-    );
+    assert_contains(&types, "export const lastUpdated = '2026-11-01';", "legal/types.ts");
 }
 
 #[test]
@@ -64,12 +60,12 @@ fn booster_role_privacy_keeps_its_sections_slug_and_date() {
     assert_contains(&file, "name: 'Booster Role'", "booster-role.tsx");
     assert_contains(
         &file,
-        "privacy: { updated: lastUpdated, body: privacyBody }",
+        "privacy: { updated: lastUpdated, body: { en: privacyBody, id: privacyBodyId } },",
         "booster-role.tsx",
     );
     assert_contains(
         &file,
-        "terms: { updated: lastUpdated, body: termsBody }",
+        "terms: { updated: lastUpdated, body: { en: termsBody, id: termsBodyId } },",
         "booster-role.tsx",
     );
     assert_contains(&file, "AES-256-GCM", "booster-role.tsx");
@@ -109,15 +105,23 @@ fn gmw_privacy_keeps_its_sections_slug_date_and_moderation_disclosure() {
         assert_contains(&file, &format!("title=\"{heading}\""), "gmw.tsx");
     }
     assert_contains(&file, "slug: 'gmw'", "gmw.tsx");
-    assert_contains(&file, "const gmwUpdated = 'December 12, 2026';", "gmw.tsx");
+    assert_contains(&file, "const gmwUpdated = '2026-12-12';", "gmw.tsx");
     assert_contains(&file, "AES-256-GCM", "gmw.tsx");
     assert_contains(
         &file,
         "fine-tune our private, internal content-moderation classifier",
         "gmw.tsx",
     );
-    assert_contains(&file, "privacy: { updated: gmwUpdated, body: privacyBody }", "gmw.tsx");
-    assert_contains(&file, "terms: { updated: gmwUpdated, body: termsBody }", "gmw.tsx");
+    assert_contains(
+        &file,
+        "privacy: { updated: gmwUpdated, body: { en: privacyBody, id: privacyBodyId } },",
+        "gmw.tsx",
+    );
+    assert_contains(
+        &file,
+        "terms: { updated: gmwUpdated, body: { en: termsBody, id: termsBodyId } },",
+        "gmw.tsx",
+    );
 }
 
 #[test]
